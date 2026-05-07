@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C2: EEG Mechanistic Interpretability — Le Petit Prince 2025</title>
+  <meta name="description" content="Mechanistic Interpretability of LLMs grounded in EEG brain responses. 26 subjects, 5 MI variants, 3 frozen LLMs.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container">
+    <h1>C2: EEG Mechanistic Interpretability</h1>
+    <p class="subtitle">Grounding LLM Internals in Human Brain Signals</p>
+    <p class="tagline">Which internal components of frozen language models align with EEG temporal signals during naturalistic language comprehension? 26 subjects · 5 MI variants · 3 LLMs · Le Petit Prince 2025</p>
+    <div class="hero-buttons">
+      <a href="https://github.com/CSAI-Spring-2026/Team_14" class="btn btn-primary">💻 GitHub</a>
+      <a href="#results" class="btn btn-outline">📊 Results</a>
+      <a href="#variants" class="btn btn-outline">🔬 5 Variants</a>
+      <a href="#stability" class="btn btn-outline">📈 Stability</a>
+    </div>
+  </div>
+</header>
+
+<!-- Nav -->
+<nav class="sticky-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#overview">Overview</a>
+      <a href="#variants">Variants</a>
+      <a href="#results">Results</a>
+      <a href="#cka">CKA</a>
+      <a href="#stability">Stability</a>
+      <a href="#ceiling">Noise Ceiling</a>
+      <a href="#team">Team</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Overview -->
+<section id="overview">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🧠</span> Project Overview</h2>
+      <p class="section-desc">We apply Mechanistic Interpretability to the EEG branch of the Le Petit Prince 2025 dataset (OpenNeuro ds005345). Instead of training a brain decoder, we ask which LLM internals best predict human EEG — revealing how architectural choices shape brain-aligned representations.</p>
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-value">26</div><div class="stat-label">Subjects</div></div>
+        <div class="stat-card"><div class="stat-value">5</div><div class="stat-label">MI Variants</div></div>
+        <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">Frozen LLMs</div></div>
+        <div class="stat-card"><div class="stat-value">4</div><div class="stat-label">EEG Windows</div></div>
+        <div class="stat-card"><div class="stat-value">1,753</div><div class="stat-label">Word Tokens</div></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="card-icon" style="background:rgba(74,108,247,0.1)">🔍</div>
+          <h3>SAE Analysis</h3><p>Vanilla vs Hierarchical Sparse Autoencoders on GPT-2 layer 8</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon" style="background:rgba(124,92,252,0.1)">📐</div>
+          <h3>Positional Encoding</h3><p>Sinusoidal (GPT-2) vs RoPE (Llama-3) — absolute vs relative</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon" style="background:rgba(14,165,160,0.1)">👁️</div>
+          <h3>Attention</h3><p>MHA (GPT-2) vs GQA (Llama-3/Mistral) — head grouping effects</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon" style="background:rgba(245,158,11,0.1)">⚡</div>
+          <h3>Activation</h3><p>GELU (GPT-2) vs SwiGLU (Llama-3) — FFN sparsity contrast</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon" style="background:rgba(34,197,94,0.1)">⚖️</div>
+          <h3>Normalization</h3><p>LayerNorm vs RMSNorm — cross-subject stability</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ERP -->
+<section id="erp">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">📡</span> ERP Validation — All 26 Subjects</h2>
+      <div class="result-figure full-width">
+        <img src="figures/01_erp_summary.png?v=3" alt="Grand average ERP">
+        <figcaption>Grand-average ERP across all subjects. Panel A: individual + grand average. Panel B: single subject mean ± SD. Panel C: mean amplitude per window.</figcaption>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Variant Results -->
+<section id="variants">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🔬</span> Five MI Variant Results</h2>
+      <p class="section-desc">Select a variant to view its results, metrics, and interpretation.</p>
+
+      <div class="variant-tabs" data-group="v">
+        <button class="variant-tab active" data-target="v1">SAE</button>
+        <button class="variant-tab" data-target="v2">Positional Encoding</button>
+        <button class="variant-tab" data-target="v3">Attention</button>
+        <button class="variant-tab" data-target="v4">Activation</button>
+        <button class="variant-tab" data-target="v5">Normalization</button>
+      </div>
+
+      <!-- V1: SAE -->
+      <div id="v1" class="variant-panel active" data-group="v">
+        <div class="result-grid">
+          <div class="result-figure full-width">
+            <img src="figures/03_sae_comparison.png?v=3" alt="SAE comparison">
+            <figcaption>Variant 1: SAE Feature–EEG Correlation — Vanilla vs Hierarchical (subjects 1-9)</figcaption>
+          </div>
+          <div class="result-metrics">
+            <h4>📊 Peak |r| per Window</h4>
+            <table class="metrics-table">
+              <thead><tr><th>SAE Type</th><th>Early</th><th>N2</th><th>N400</th><th>Late</th></tr></thead>
+              <tbody>
+                <tr class="winner"><td>Vanilla SAE</td><td>0.596</td><td class="highlight">0.637</td><td class="highlight">0.620</td><td class="highlight">0.639</td></tr>
+                <tr><td>Hier-L0 (coarse)</td><td>0.534</td><td>0.574</td><td>0.498</td><td>0.493</td></tr>
+                <tr><td>Hier-L2 (fine)</td><td class="highlight">0.630</td><td>0.620</td><td>0.558</td><td>0.505</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-metrics">
+            <h4>💡 Interpretation</h4>
+            <div class="interpretation">
+              <strong>Vanilla SAE leads in N2, N400, and late windows (|r| ≈ 0.62–0.64).</strong> Its 4096 independent features have greater flexibility to isolate individual EEG-relevant directions. The hierarchical SAE's fine-grained L2 features excel only in early sensory (|r| = 0.63), where the coarse-to-fine decomposition captures low-level acoustic patterns.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V2: PE -->
+      <div id="v2" class="variant-panel" data-group="v">
+        <div class="result-grid">
+          <div class="result-figure full-width">
+            <img src="figures/04_pe_comparison.png?v=3" alt="PE comparison">
+            <figcaption>Variant 2: Positional Encoding — Sinusoidal (GPT-2) vs RoPE (Llama-3)</figcaption>
+          </div>
+          <div class="result-metrics">
+            <h4>📊 Best R² per Window</h4>
+            <table class="metrics-table">
+              <thead><tr><th>Window</th><th>GPT-2 (Sin)</th><th>Llama-3 (RoPE)</th><th>Winner</th></tr></thead>
+              <tbody>
+                <tr class="winner"><td>Early sensory</td><td>0.074</td><td class="highlight">0.145</td><td>RoPE</td></tr>
+                <tr><td>N2</td><td class="highlight">0.054</td><td>0.025</td><td>Sinusoidal</td></tr>
+                <tr><td>N400</td><td class="highlight">0.041</td><td>0.018</td><td>Sinusoidal</td></tr>
+                <tr><td>Late</td><td class="highlight">0.080</td><td>0.022</td><td>Sinusoidal</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-metrics">
+            <h4>💡 Interpretation</h4>
+            <div class="interpretation">
+              <strong>Window-dependent advantage.</strong> RoPE strongly outperforms in the <strong>early sensory</strong> window (R²=0.145 vs 0.074), suggesting relative positional information aligns with low-level auditory processing. GPT-2's Sinusoidal PE achieves better alignment in N2, N400, and late windows — possibly reflecting its smaller, less noisy feature space rather than an inherent PE advantage.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V3: Attention -->
+      <div id="v3" class="variant-panel" data-group="v">
+        <div class="result-grid">
+          <div class="result-figure full-width">
+            <img src="figures/06_attention_comparison.png?v=3" alt="Attention comparison">
+            <figcaption>Variant 3: Attention Architecture — MHA vs GQA</figcaption>
+          </div>
+          <div class="result-metrics">
+            <h4>📊 Best R² per Window</h4>
+            <table class="metrics-table">
+              <thead><tr><th>Window</th><th>GPT-2 (MHA)</th><th>Llama-3</th><th>Mistral (GQA)</th></tr></thead>
+              <tbody>
+                <tr class="winner"><td>Early</td><td>0.074</td><td class="highlight">0.145</td><td>0.139</td></tr>
+                <tr><td>N2</td><td class="highlight">0.054</td><td>0.025</td><td>0.023</td></tr>
+                <tr><td>N400</td><td class="highlight">0.041</td><td>0.018</td><td>0.018</td></tr>
+                <tr><td>Late</td><td>0.080</td><td>0.022</td><td class="highlight">0.115</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-metrics">
+            <h4>💡 Interpretation</h4>
+            <div class="interpretation">
+              <strong>Larger models dominate early sensory (ΔR²≈+0.065).</strong> For N2/N400 (semantic processing), GPT-2's compact 12-layer architecture provides a cleaner mapping. <strong>Mistral achieves the highest late-window R² (0.115)</strong>, and its difference from Llama-3 (same architecture) confirms that pretraining data matters as much as architecture.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V4: Activation -->
+      <div id="v4" class="variant-panel" data-group="v">
+        <div class="result-grid">
+          <div class="result-figure full-width">
+            <img src="figures/11_activation_mi_comparison.png?v=3" alt="Activation MI comparison">
+            <figcaption>Variant 4: Activation — GELU (GPT-2) vs SwiGLU (Llama-3), subjects 1-9</figcaption>
+          </div>
+          <div class="result-metrics">
+            <h4>📊 FFN Sparsity &amp; Encoding</h4>
+            <table class="metrics-table">
+              <thead><tr><th>Metric</th><th>GPT-2 (GELU)</th><th>Llama-3 (SwiGLU)</th></tr></thead>
+              <tbody>
+                <tr><td>Post-FFN R² (N400, peak)</td><td class="highlight">0.22</td><td>0.01</td></tr>
+                <tr><td>Post-FFN R² (N2, peak)</td><td>0.23</td><td class="highlight">0.50</td></tr>
+                <tr><td>FFN sparsity (layer 0)</td><td>0.02</td><td class="highlight">0.63</td></tr>
+                <tr><td>FFN sparsity (layer 25)</td><td>0.01</td><td>0.07</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-metrics">
+            <h4>💡 Interpretation</h4>
+            <div class="interpretation">
+              <strong>GPT-2 (GELU) dominates N400 encoding (R²=0.22 vs 0.01)</strong> with a clear inverted-U layer profile peaking at layer 10. SwiGLU achieves dramatically higher FFN sparsity (0.63 vs 0.02) and better N2 alignment (R²=0.50), suggesting the gating mechanism captures lexical access patterns. The sparsity gradient (high→low with depth) mirrors the brain's progressive abstraction.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V5: Normalization -->
+      <div id="v5" class="variant-panel" data-group="v">
+        <div class="result-grid">
+          <div class="result-figure full-width">
+            <img src="figures/12_norm_mi_comparison.png?v=3" alt="Normalization MI comparison">
+            <figcaption>Variant 5: Normalization — LayerNorm (GPT-2) vs RMSNorm (Llama-3), subjects 1-9</figcaption>
+          </div>
+          <div class="result-metrics">
+            <h4>📊 Cross-Subject CV (lower = more stable)</h4>
+            <table class="metrics-table">
+              <thead><tr><th>Window</th><th>LayerNorm CV</th><th>RMSNorm CV</th><th>Winner</th></tr></thead>
+              <tbody>
+                <tr><td>Early</td><td>1.14</td><td class="highlight">1.13</td><td>RMSNorm</td></tr>
+                <tr><td>Late</td><td>1.17</td><td class="highlight">1.00</td><td>RMSNorm</td></tr>
+                <tr><td>N2</td><td>1.09</td><td class="highlight">1.00</td><td>RMSNorm</td></tr>
+                <tr><td>N400</td><td class="highlight">1.02</td><td>1.16</td><td>LayerNorm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-metrics">
+            <h4>💡 Interpretation</h4>
+            <div class="interpretation">
+              <strong>RMSNorm is marginally more stable in 3/4 windows.</strong> The N400 is the exception, where LayerNorm achieves better stability (CV=1.02 vs 1.16). Both schemes produce CV > 1.0, reflecting the inherent inter-subject variability of naturalistic EEG. LayerNorm (GPT-2) tends to achieve higher absolute R² values in the mid-layer range.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Layer Profiles -->
+<section id="layers">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">📉</span> Layer-wise Encoding Profiles</h2>
+      <p class="section-desc">Baseline ridge encoding R² per layer for the N400 time window, averaged across subjects 1–9.</p>
+      <div class="result-figure full-width">
+        <img src="figures/02_layer_profiles_n400_window.png?v=3" alt="Layer-wise encoding R² profiles">
+        <figcaption>GPT-2 peaks at layer 11, Llama-3 at layer 20, and Mistral at layer 16. Shaded bands show ±1 SD across subjects. Mid-to-late layers consistently provide the best N400 alignment.</figcaption>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture Sensitivity Map -->
+<section id="results">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🗺️</span> Architecture-Sensitivity Map</h2>
+      <p class="section-desc">The master view: encoding R² by model × window, SAE feature correlations, and best/worst variant comparison.</p>
+      <div class="result-figure full-width">
+        <img src="figures/08_architecture_sensitivity_map.png?v=3" alt="Architecture sensitivity map">
+        <figcaption>Panel A: R² heatmap (model × window). Panel B: SAE feature-EEG |r|. Panel C: Best vs worst variant per window.</figcaption>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CKA -->
+<section id="cka">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🔗</span> CKA Representational Similarity</h2>
+      <div class="result-grid">
+        <div class="result-figure full-width">
+          <img src="figures/13_cka_maps.png?v=3" alt="CKA maps">
+          <figcaption>A: GPT-2 intra-model CKA. B: Cross-model GPT-2 × Llama-3. C: CKA-to-peak vs EEG R² (r=0.215, p=0.502).</figcaption>
+        </div>
+        <div class="result-metrics">
+          <h4>📊 CKA Statistical Result</h4>
+          <div class="stat-row">
+            <div class="stat-card"><div class="stat-value">0.215</div><div class="stat-label">Pearson r</div></div>
+            <div class="stat-card"><div class="stat-value">0.502</div><div class="stat-label">p-value (N400)</div></div>
+          </div>
+          <div class="interpretation">
+            <strong>Positive but non-significant CKA–EEG relationship.</strong> GPT-2's intra-model CKA shows a smooth gradient confirming representational phase transitions. Cross-model CKA reveals that GPT-2's shallow layers share structure with Llama-3's early layers despite different PE and normalization schemes.
+          </div>
+        </div>
+        <div class="result-metrics">
+          <h4>🏛️ Feature Atlas</h4>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:12px;">SAE features mapped to their peak EEG correlation window:</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="tag tag-blue">N400 → semantic words</span>
+            <span class="tag tag-teal">Early → function words</span>
+            <span class="tag tag-purple">Hier-coarse → early sensory</span>
+            <span class="tag tag-green">Hier-fine → all windows</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature Atlas -->
+<section id="atlas">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">📚</span> Feature Atlas</h2>
+      <div class="result-grid">
+        <div class="result-figure">
+          <img src="figures/07_feature_atlas_vanilla_sae.png?v=3" alt="Vanilla SAE atlas">
+          <figcaption>Vanilla SAE — feature-to-EEG window mapping</figcaption>
+        </div>
+        <div class="result-figure">
+          <img src="figures/07_feature_atlas_hierarchical_sae.png?v=3" alt="Hierarchical SAE atlas">
+          <figcaption>Hierarchical SAE — feature-to-EEG window mapping</figcaption>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stability -->
+<section id="stability">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">📈</span> Cross-Subject Stability Report</h2>
+      <div class="result-grid">
+        <div class="result-figure">
+          <img src="figures/09_stability_report.png?v=3" alt="Stability report subjects 1-9">
+          <figcaption>Subjects 1–9: Mean R², CV heatmap, peak layer agreement</figcaption>
+        </div>
+        <div class="result-metrics">
+          <h4>📊 Stability Metrics (Sub 1-9)</h4>
+          <table class="metrics-table">
+            <thead><tr><th>Model</th><th>Mean R² (N400)</th><th>CV Early</th><th>CV N2</th><th>CV N400</th><th>CV Late</th></tr></thead>
+            <tbody>
+              <tr><td>GPT-2</td><td>0.087</td><td>0.69</td><td class="highlight">0.54</td><td>0.61</td><td>0.91</td></tr>
+              <tr><td>Llama-3</td><td>0.073</td><td>0.64</td><td>0.63</td><td>0.77</td><td class="highlight">0.56</td></tr>
+              <tr><td>Mistral</td><td>0.086</td><td>0.81</td><td>0.65</td><td>0.85</td><td class="highlight">0.35</td></tr>
+            </tbody>
+          </table>
+          <div class="interpretation" style="margin-top:16px;">
+            <strong>All models achieve positive mean R² across all windows.</strong> CV values range 0.35–0.91, reflecting natural EEG inter-subject variability. (1) Llama-3 > GPT-2 in early sensory replicates across both batches. (2) Vanilla SAE |r| advantage holds. (3) Mistral vs Llama-3 differences confirm pretraining-data effects. (4) SwiGLU sparsity pattern identical across batches. (5) ERP morphology consistent across all 26 subjects.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Noise Ceiling -->
+<section id="ceiling">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">📏</span> Noise Ceiling Analysis</h2>
+      <p class="section-desc">Split-half reliability with Spearman-Brown correction estimates the upper bound of explainable EEG variance.</p>
+      <div class="result-figure full-width" style="margin-bottom:24px;">
+        <img src="figures/14_noise_ceiling.png?v=3" alt="Noise ceiling vs model encoding R²">
+        <figcaption>Noise Ceiling vs Model EEG Encoding R² per time window. Dashed line = noise ceiling; bars = model R².</figcaption>
+      </div>
+      <div class="nc-grid">
+        <div class="result-metrics">
+          <h4>📊 Noise Ceiling R² (Subjects 1-9)</h4>
+          <table class="metrics-table">
+            <thead><tr><th>Window</th><th>NC R²</th><th>Best Model R²</th><th>Best Model</th><th>% Ceiling</th></tr></thead>
+            <tbody>
+              <tr><td>Early sensory</td><td>0.024</td><td>0.107</td><td>Llama-3</td><td class="highlight">&gt;100%*</td></tr>
+              <tr><td>N2</td><td>0.003</td><td>0.088</td><td>GPT-2</td><td class="highlight">&gt;100%*</td></tr>
+              <tr><td>N400</td><td class="highlight">0.135</td><td>0.087</td><td>GPT-2</td><td>65%</td></tr>
+              <tr><td>Late</td><td>0.194</td><td>0.081</td><td>GPT-2</td><td>42%</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">*Models exceeding the noise ceiling in early/N2 reflects the high variability of split-half estimates with 8 subjects.</p>
+        </div>
+        <div class="result-metrics">
+          <h4>💡 Key Conclusions</h4>
+          <div class="interpretation">
+            <strong>Models reach 65% of the N400 ceiling (R²=0.087 vs 0.135)</strong> — demonstrating genuine brain-LLM semantic alignment, not noise fitting.<br><br>
+            <strong>The late window (42% of ceiling)</strong> represents the largest improvement opportunity — needing discourse-level features beyond single words.<br><br>
+            <strong>The N400 result is most scientifically meaningful:</strong> R²=0.087 confirms that frozen LLM representations capture a substantial fraction of the brain's semantic processing variance.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scalability -->
+<section id="scale">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🚀</span> Scalability &amp; Deployment</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="card-icon" style="background:rgba(74,108,247,0.1)">📦</div>
+          <h3>Modular Pipeline</h3><p>16 named stages, each independently runnable. Section 14 provides BCCLCoder interface.</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon" style="background:rgba(124,92,252,0.1)">💾</div>
+          <h3>Cached Outputs</h3><p>All intermediates cached in ./outputs/. Re-run any section without re-processing.</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon" style="background:rgba(14,165,160,0.1)">⚙️</div>
+          <h3>Config-Driven</h3><p>Change SUBJECTS list in Section 0.3 to scale. ENCODING_SUBJECT_BATCH controls RAM.</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon" style="background:rgba(245,158,11,0.1)">🖥️</div>
+          <h3>GPU Optional</h3><p>Only Sections 4, 6, 8B need GPU. All analysis sections run on CPU.</p>
+        </div>
+      </div>
+      <div class="interpretation" style="margin-top:20px;">
+        <strong>To deploy on BCCLCoder/LitCoder:</strong> Upload notebook → Enable GPU → Add HF_TOKEN as secret → Click "Run All". Two notebooks cover all 26 subjects: <code>csai-subj1-9-final.ipynb</code> (sub 1-9) and <code>csai-subj10-26-final.ipynb</code> (sub 10-26).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section id="team">
+  <div class="container">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">👥</span> Team &amp; Contributions</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar">AB</div>
+          <h4>Aaditya Bhatia</h4>
+          <p class="role">LM Extraction · Encoding · SAE · CKA</p>
+          <p class="sections">Sections 4, 5, 6, 10, 10B</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar">PJ</div>
+          <h4>Paarth Jindal</h4>
+          <p class="role">EEG Pipeline · PE · Attention · Activation MI</p>
+          <p class="sections">Sections 2, 3, 7, 8, 8B</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar">AS</div>
+          <h4>Aman Shrivastava</h4>
+          <p class="role">Data · Norm MI · Stability · Noise Ceiling</p>
+          <p class="sections">Sections 1, 8C, 9, 11, 11B, 13, 14</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Datasets -->
+<section id="datasets">
+  <div class="container">
+    <div class="section-card" style="text-align:center;">
+      <h2 class="section-title" style="justify-content:center;"><span class="icon">📊</span> Dataset &amp; Models</h2>
+      <div style="margin:16px 0;">
+        <span class="tag tag-blue">OpenNeuro ds005345</span>
+        <span class="tag tag-purple">GPT-2</span>
+        <span class="tag tag-teal">Llama-3-8B</span>
+        <span class="tag tag-orange">Mistral-7B</span>
+        <span class="tag tag-green">64-ch EEG · 500 Hz</span>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-muted);">CSAI 2026 · IIIT Hyderabad · Track C · Project C2</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Team C2 — IIIT Hyderabad · <a href="https://github.com/CSAI-Spring-2026/Team_14">GitHub</a></p>
+    <p style="margin-top:4px;">Built for CSAI 2026 · Le Petit Prince EEG Mechanistic Interpretability</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
